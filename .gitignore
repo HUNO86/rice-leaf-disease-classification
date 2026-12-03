@@ -1,0 +1,8 @@
+# data & weights are not committed
+data/*
+!data/README.md
+outputs/
+weights/*.pth
+*.pth
+__pycache__/
+.ipynb_checkpoints/
