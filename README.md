@@ -6,8 +6,7 @@
 
 | Run | Method | Score |
 |---|---|---|
-| Qualifier, Warmup stage (04/2026, individual) | ConvNeXt-Tiny (27.8M params) + class-weighted Focal Loss | **Rank 16 / 79, Macro-F1 0.90217** ([leaderboard](https://www.kaggle.com/competitions/fptu-can-tho-olympic-ai-2026-vong-lo-i-warmup/leaderboard)) |
-| Course re-run, no-CNN rule | Handcrafted features (HSV, GLCM, LBP, Hu moments) + stacking (SVM, XGBoost, RF, LightGBM) | Val Macro-F1 0.886 on a group-aware split |
+| Qualifier (04/2026, individual) | ConvNeXt-Tiny (27.8M params) + class-weighted Focal Loss | **Rank 16 / 79, Macro-F1 0.90217** ([leaderboard](https://www.kaggle.com/competitions/fptu-can-tho-olympic-ai-2026-vong-lo-i-warmup/leaderboard)) |
 
 ## Notebooks
 
@@ -15,7 +14,6 @@
 |---|---|
 | `01_train_convnext_tiny.ipynb` | Stratified 80/20 split, ConvNeXt-Tiny training, early stopping on val Macro-F1 (best 0.9414) |
 | `02_inference_warmup.ipynb` | Inference that produced the submission; reproduces `submissions/warmup_submission_original.csv` 300/300 |
-| `03_classical_ml_no_cnn.ipynb` | Near-duplicate audit (789 of 2,026 images in 345 groups) and `StratifiedGroupKFold` split with 0 leaked groups, then the classical pipeline |
 
 The training notebook was rebuilt from the surviving code after the competition; retraining gives a similar model, not a bit-identical one. Inference with the released weights is exact.
 
@@ -33,4 +31,3 @@ jupyter notebook notebooks/02_inference_warmup.ipynb
 python scripts/verify_submission.py outputs/submission.csv submissions/warmup_submission_original.csv
 ```
 
-`03_classical_ml_no_cnn.ipynb` keeps its original layout: `train/`, `test_warmup/` and `label_mapping.json` in the working directory.
